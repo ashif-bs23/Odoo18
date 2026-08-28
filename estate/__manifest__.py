@@ -1,0 +1,9 @@
+# -*- coding: utf-8 -*-
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{
+    'name': 'Real Estate',
+    'version': '1.3',
+    'summary': 'Real Estate app',
+    'depends': ['base'],
+    'application': True,
+}
