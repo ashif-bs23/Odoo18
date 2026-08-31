@@ -6,4 +6,7 @@
     'summary': 'Real Estate app',
     'depends': ['base'],
     'application': True,
+    'data': [
+        'security/ir.model.access.csv',
+    ],
 }
