@@ -5,13 +5,20 @@ class EstateProperty(models.Model):
     _name = "estate.property"
     _description = "Real Estate Property"
 
+    def _default_date_availability(self):
+        return fields.Date.add(fields.Date.context_today(self), months=3)
+
     name = fields.Char('Estate Name', required=True)
     description = fields.Text('Description')
     postcode = fields.Char('Post Code')
-    date_availability = fields.Date('Date Availability')
+    date_availability = fields.Date(
+        'Date Availability',
+        copy=False,
+        default=_default_date_availability,
+    )
     expected_price = fields.Float('Expected Price', required=True)
-    selling_price = fields.Float('Selling Price')
-    bedrooms = fields.Integer('Bedrooms')
+    selling_price = fields.Float('Selling Price', readonly=True, copy=False)
+    bedrooms = fields.Integer('Bedrooms', default=2)
     living_area = fields.Integer('Living Area')
     facades = fields.Integer('Facades')
     garage = fields.Boolean('Garage')
@@ -25,4 +32,18 @@ class EstateProperty(models.Model):
             ('west', 'West'),
         ],
         string='Garden Orientation',
+    )
+    active = fields.Boolean(default=True)
+    state = fields.Selection(
+        selection=[
+            ('new', 'New'),
+            ('offer_received', 'Offer Received'),
+            ('offer_accepted', 'Offer Accepted'),
+            ('sold', 'Sold'),
+            ('cancelled', 'Cancelled'),
+        ],
+        string='Status',
+        required=True,
+        copy=False,
+        default='new',
     )
